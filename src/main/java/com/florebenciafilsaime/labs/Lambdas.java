@@ -7,6 +7,7 @@ import com.florebenciafilsaime.functionalinterface.Retrievable;
 import com.florebenciafilsaime.misc.Person;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 import java.util.function.Consumer;
@@ -14,6 +15,9 @@ import java.util.function.Function;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
 
+/**
+This class is for reviewing how to do Lambdas and method references
+*/
 public class Lambdas {
 
     public static void main(String[] args) {
@@ -95,5 +99,43 @@ public class Lambdas {
         result.add(new Person( 34, "Alan",1.7));
         result.add(new Person( 30, "Zoe",1.5));
         return result;
+    }
+
+    public static void staticMR(){
+        //static method reference
+        System.out.println("This is the static method reference example: ");
+        List<Integer> numbers = new ArrayList<>();
+        numbers.add(1);
+        numbers.add(2);
+        numbers.add(7);
+        numbers.add(4);
+        numbers.add(5);
+        Consumer<List<Integer>> numConsumer = Collections::sort;
+        numConsumer.accept(numbers);
+        numbers.forEach(num -> System.out.print(num + " "));
+    }
+
+    public static void boundMR(){
+        System.out.println("This is the bound reference example: ");
+        String name = "Mr. Joe Bloggs";
+        Predicate<String> stringPredicate = name::startsWith;
+        System.out.println("Does name start with Mr. ?" + stringPredicate.test("Mr."));
+        System.out.println("Does name start with Mr. ?" + stringPredicate.test("Ms."));
+    }
+
+    public static void unboundMR(){
+        System.out.println("This is the unbound method reference example: ");
+        Predicate<String> stringPredicate = String::isBlank;
+        System.out.println("Is the String \"\" empty?" + stringPredicate.test(""));
+        System.out.println("Is the String \"xyz\" empty?" + stringPredicate.test("xyz"));
+    }
+
+    public static void constructorMR(){
+        System.out.println("This is the constructor method reference example: ");
+        Supplier<List<String>> listSupplier = ArrayList::new;
+        List<String> newList = listSupplier.get();
+        newList.add("Lambda");
+        System.out.println("The newList contents are: ");
+        newList.forEach(str -> System.out.println(str + " "));
     }
 }
