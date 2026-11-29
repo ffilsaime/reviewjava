@@ -1,11 +1,9 @@
 package com.florebenciafilsaime.labs;
 
 import com.florebenciafilsaime.misc.Item;
+import com.florebenciafilsaime.misc.Person;
 
-import java.util.Arrays;
-import java.util.Comparator;
-import java.util.List;
-import java.util.OptionalDouble;
+import java.util.*;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
 
@@ -36,7 +34,78 @@ public class StreamsLab {
         * in the API “Each mapped stream is closed after its contents have been placed into
         * this [new] stream”. Use forEach() to output the new stream.
         * */
+        System.out.println("Printing out a flattened stream of a list of strings...");
         Stream<List<String>> streamList = Stream.of(Arrays.asList("a", "b"), Arrays.asList("a", "c"));
+        streamList.filter(list -> list.contains("c"))
+                .flatMap(List<String>::stream)
+                .forEach(System.out::println);
+        System.out.println("End of flattening test...");
 
+        /* Create a List of Integers. Stream the list and calculate the sum, using the
+        sum() method from IntStream. Stream the list again and calculate the maximum
+        value, using the max() method from
+        IntStream
+        * */
+        List<Integer> randInt = List.of(28, 25, 20, 61, 7);
+        int totalSum = randInt.stream()
+                .flatMapToInt(IntStream::of)
+                .sum();
+        System.out.printf("The sum of 28, 25, 20, 61, 7: %d \n", totalSum);
+        OptionalInt maxVal = randInt.stream()
+                .flatMapToInt(IntStream::of)
+                .max();
+        if(maxVal.isPresent()) System.out.printf("The max of 28, 25, 20, 61, 7: %d\n", maxVal.getAsInt());
+
+        /*
+        * Given the Person class (in the zip file), declare a List typed for Person with the following Person’s:
+            i. “Alan”, “Burke”, 22
+            ii. “Zoe”, “Peters”, 20
+            iii. “Peter”, “Castle”, 29
+        * Using the max(Comparator) from Stream, calculate the oldest person in the list.
+        * */
+        List<Person> people = List.of(new Person(22, "Alan", "Burke"),
+                new Person(20, "Zoe", "Peters"),
+                new Person(29, "Peter", "Castle"));
+        Optional<Person> oldest = people.stream().max(Comparator.comparing(Person::getAge));
+        if(oldest.isPresent()) System.out.printf("The oldest person is %s at %d", oldest.get().getFirstName(),
+                oldest.get().getAge());
+
+        /*
+        * Using 10, 47, 33 and 23 create a List of Integers. Stream the list and using the following
+        * versions of reduce(), calculate the maximum value:
+            i. Optional<T> reduce(BinaryOperator<T> accumulator)
+            ii. T reduce(T identity, BinaryOperator<T> accumulator)
+        * */
+        List<Integer> numList = List.of(10, 47, 33, 23);
+        Optional<Integer> foundMax = numList.stream()
+                .reduce((num, num2) -> {
+                    if (num > num2){
+                        return num;
+                    } else {
+                        return num2;
+                    }
+                });
+        //todo need to figure out why there's an error in the next line
+//        Optional<Integer> foundMax2 = numList.stream()
+//                .reduce(numList.get(0), Math::max);
+
+
+    }
+
+    /**
+     * Code a method public static Optional<String> getGrade(int marks)
+     * the method must:
+     * i. declare an empty optional, typed for String called grade
+     * ii. insert the following code:
+     * if (marks > 50) {grade = Optional.of(“PASS”);} else {grade.of(“FAIL”);}
+     * */
+    public static Optional<String> getGrade(int marks){
+        Optional<String> grade = Optional.empty();
+        if (marks > 50){
+            grade = Optional.of("PASS");
+        } else {
+            grade = Optional.of("FAIL");
+        }
+        return grade;
     }
 }

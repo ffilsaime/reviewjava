@@ -58,7 +58,7 @@ public class Lambdas {
         System.out.println("Does Mr. Joe Blogs start with Mr. ? " + check("Mr. Joe Blogs", stringPredicate));
         System.out.println("Does Ms. Ann Blogs start with Mr. ? " + check("Ms. Anne Blogs", stringPredicate));
         // want to know if a person is legally an adult
-        Predicate<Person> personPredicate = (person) -> person.age() >= 18;
+        Predicate<Person> personPredicate = (person) -> person.getAge() >= 18;
         System.out.println("Is Mike an Adult? " + check(new Person(33, "Mike", 1.8), personPredicate));
         System.out.println("Is Ann an Adult? " + check(new Person(13, "Mike", 1.4), personPredicate));
 
@@ -74,18 +74,18 @@ public class Lambdas {
         List<Person> people = getPeople();
         //sort based on age
         //people.sort((person, person2) -> person.age() - person2.age());
-        people.sort(Comparator.comparingInt(Person::age));
-        people.forEach(person -> System.out.println(person.name()+"'s age is " + person.age()));
+        people.sort(Comparator.comparingInt(Person::getAge));
+        people.forEach(person -> System.out.println(person.getFirstName()+"'s age is " + person.getAge()));
 
         //sort based on name
-        people.sort(Comparator.comparing(Person::name));
+        people.sort(Comparator.comparing(Person::getFirstName));
         System.out.println("Printing names in order: ");
-        people.forEach(person -> System.out.println(person.name()));
+        people.forEach(person -> System.out.println(person.getFirstName()));
 
         // sort based n height
-        people.sort(Comparator.comparing(Person::height));
+        people.sort(Comparator.comparing(Person::getHeight));
         System.out.println("Sorting by height: ");
-        people.forEach(person -> System.out.println(person.name() + "'s height is " + person.height()));
+        people.forEach(person -> System.out.println(person.getFirstName() + "'s height is " + person.getHeight()));
     }
 
     public static <T> boolean check(T tObject, Predicate<T> predicate) {
