@@ -1,9 +1,11 @@
 package com.florebenciafilsaime.labs;
 
+import com.florebenciafilsaime.misc.Book;
 import com.florebenciafilsaime.misc.Item;
 import com.florebenciafilsaime.misc.Person;
 
 import java.util.*;
+import java.util.stream.DoubleStream;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
 
@@ -67,7 +69,7 @@ public class StreamsLab {
                 new Person(20, "Zoe", "Peters"),
                 new Person(29, "Peter", "Castle"));
         Optional<Person> oldest = people.stream().max(Comparator.comparing(Person::getAge));
-        if(oldest.isPresent()) System.out.printf("The oldest person is %s at %d", oldest.get().getFirstName(),
+        if(oldest.isPresent()) System.out.printf("The oldest person is %s at %d\n", oldest.get().getFirstName(),
                 oldest.get().getAge());
 
         /*
@@ -89,7 +91,54 @@ public class StreamsLab {
 //        Optional<Integer> foundMax2 = numList.stream()
 //                .reduce(numList.get(0), Math::max);
 
+        /*
+        * i. declare an Optional, typed for String named grade1 which is initialized to the return
+        * value of calling getGrade(50)
+        * ii. declare an Optional, typed for String named grade2 which is initialized to the return
+        * value of calling getGrade(55)
+        * iii. using orElse() on grade1, output the value of grade1 or “UNKNOWN”
+        * iv. if(grade2.isPresent()) is true: use ifPresent(Consumer) to output the contents of
+        * grade2; if false, use orElse() to output the contents of grade2 or “Empty”
+        * */
+        Optional<String> grade1 = getGrade(50);
+        Optional<String> grade2 = getGrade(55);
+        System.out.println("The first grade is a " + grade1.orElse("UNKNOWN"));
+        if (grade2.isPresent()){
+            grade2.ifPresent(System.out::println);
+        } else {
+            grade2.orElse("Empty");
+        }
 
+        /*
+        * Given the Book class (in the zip file), declare a List typed for Book with the following Book’s:
+        * a. title=”Thinking in Java”, price=30.0
+        * b. title=”Java in 24 hrs”, price=20.0
+        * c. title=”Java Recipes”, price=10.0
+        * Stream the books and calculate the average price of the books whose price is > 10.
+        * Change the filter to books whose price is > 90. Ensure you do not get an exception.
+        * */
+        List<Book> books = List.of(new Book("Thinking in Java", 30.0),
+                new Book("Java in 24 hrs", 20.0), new Book("Java Recipes", 10.0));
+        OptionalDouble average1 = books.stream().filter(book -> book.getPrice() > 10.0)
+                .flatMapToDouble(book -> DoubleStream.of(book.getPrice()))
+                .average();
+        average1.ifPresent(val -> System.out.printf("This is the average of books greater than $10: %f\n", val));
+        //books.forEach(book -> System.out.println("This book is available: " + book.getTitle()));
+        OptionalDouble average2 = books.stream().filter(book -> book.getPrice() > 90.0)
+                .flatMapToDouble(book -> DoubleStream.of(book.getPrice()))
+                .average();
+        average2.ifPresent(val -> System.out.printf("This is the average of books less than $90: %f\n", val));
+
+        /*
+        * Given the Book class (in the zip file), declare a List typed for Book with the following Book’s:
+            a. title=”Atlas Shrugged”, price=10.0
+            b. title=”Freedom at Midnight”, price=5.0
+            c. title=”Gone with the wind”, price=5.0
+        * Stream the books and instantiate a Map named ‘bookMap’ that maps the book title to its price. To do
+        this use the collect(Collectors.toMap(Function fnToGetKey, Function fnToGetValue)). Iterate
+        through ‘bookMap’ (using the Map forEach(BiConsumer) method). The BiConsumer only outputs
+        prices where the title begins with “A”.
+        * */
     }
 
     /**
