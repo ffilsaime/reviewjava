@@ -5,9 +5,7 @@ import com.florebenciafilsaime.misc.Item;
 import com.florebenciafilsaime.misc.Person;
 
 import java.util.*;
-import java.util.stream.DoubleStream;
-import java.util.stream.IntStream;
-import java.util.stream.Stream;
+import java.util.stream.*;
 
 public class StreamsLab {
 
@@ -138,6 +136,51 @@ public class StreamsLab {
         this use the collect(Collectors.toMap(Function fnToGetKey, Function fnToGetValue)). Iterate
         through ‘bookMap’ (using the Map forEach(BiConsumer) method). The BiConsumer only outputs
         prices where the title begins with “A”.
+        * */
+        List<Book> bookList = List.of(new Book("Atlas Shrugged", 10.0),
+                new Book("Freedom at Midnight", 5.0), new Book("Gone with the wind", 5.0));
+        Map<String, Double> bookMap = bookList.stream().collect(Collectors.toMap(
+                Book::getTitle, Book::getPrice));
+        bookMap.forEach((key, value) -> {
+            if (key.startsWith("A")){
+                System.out.printf("This book starts with the letter A with a price of: %f\n", value);
+            }
+        });
+
+        /*
+        * Given the Book class (in the zip file), declare a List typed for Book with the following Book’s:
+            a. title=”Gone with the wind”, price=5.0
+            b. title=”Gone with the wind”, price=10.0
+            c. title=”Atlas shrugged”, price=15.0
+        * In a pipeline which has no return type:
+            - stream the books
+            - using the collect() method, generate a Map that maps the book title to its price
+            - using forEach(), output the title and price of each entry in the map
+        What happened and why? Fix this by using the Collectors.toMap(Function, Function,
+        BinaryOperator) method.
+        * */
+        List<Book> bookList2 = List.of(new Book("Gone with the wind", 5.0),
+                new Book("Atlas", 15.0), new Book("Gone with the wind", 10.0));
+        // this caused an IllegalStateException of Duplicate key Gone with the wind
+//        Map<String, Double> bookMap2 = bookList2.stream().collect(Collectors.toMap(
+//                Book::getTitle, Book::getPrice));
+        Map<String, Double> bookMap2 = bookList2.stream().collect(Collectors.toMap(
+                Book::getTitle, Book::getPrice, (a, b) -> a + b
+        ));
+        bookMap2.forEach((key, value) -> System.out.printf("%s costs %f\n", key, value));
+
+        /*
+        * Given the Person class (in the zip file), declare a List typed for Person with the following Person’s:
+            a. name=”Bob”, age=31
+            b. name=”Paul”, age=32
+            c. name=”John”, age=33
+        * Pipeline the following where the return type is double:
+            - stream the people
+            - filter the stream for Person’s whose age is < 30
+            - map to int primitives
+            - calculate the average age.
+        This should generate a NoSuchElementException. Using orElse(), fix the pipeline (not the filter) so
+        that 0.0 is returned instead of an exception being generated.
         * */
     }
 
