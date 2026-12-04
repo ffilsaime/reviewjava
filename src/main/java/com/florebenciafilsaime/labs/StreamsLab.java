@@ -182,6 +182,62 @@ public class StreamsLab {
         This should generate a NoSuchElementException. Using orElse(), fix the pipeline (not the filter) so
         that 0.0 is returned instead of an exception being generated.
         * */
+        //todo look if there's a way in the stream pipeline to return 0.0
+        List<Person> people2 = List.of(new Person(31, "Bob", ""),
+                new Person(32, "Paul", ""), new Person(33, "John", ""));
+        OptionalDouble averageAge = people2.stream().filter(person -> person.getAge() < 30)
+                .mapToInt(Person::getAge).average();
+        //System.out.printf("The average ages of this 30 something group is %f", averageAge.getAsDouble());
+        System.out.printf("The average ages of this 30 something group is %f", averageAge.orElse(0.0));
+
+        /*
+        * Declare an Optional, typed for Double, named ‘price’ using the Optional.ofNullable(20.0).
+Output the Optional value for ‘price’ 3 times: using ifPresent(Consumer), orElse(T) and
+orElseGet(Supplier). (QID 2.1849)
+b. declare a new Optional, typed for Double, named ‘price2’ (or comment out (a) and re-use
+‘price’). Use Optional.ofNullable again but this time, pass in null.
+i. Output ‘price2’ in a normal System.out.println().
+ii. check to see if price2 isEmpty() and if so output “empty”.
+iii. do (ii) again except this time use the more functional “ifPresent(Consumer)” method.
+iv. initialise a Double x to the return of “price2.orElse(44.0)”. Output and observe the
+value of x.
+c. declare a new Optional, typed for Double, named ‘price3’ (or comment out (b) and re-use
+‘price’). Use Optional.ofNullable passing in null.
+i. initialise a Double z to the return of “price3.orElseThrow(() -> new
+RuntimeException(“Bad Code”). Output and observe the value of z.
+        * */
+
+        /*
+        * Given the AnotherBook class (in the zip file), declare a List typed for AnotherBook namely ‘books’
+with the following AnotherBook’s:
+a. title=”Gone with the wind”, genre=”Fiction” (QID 2.1858)
+b. title=”Bourne Ultimatum”, genre=”Thriller”
+c. title=”The Client”, genre=”Thriller”
+Declare the following: List<String> genreList = new ArrayList<>();
+Stream books so that genreList refers to a List containing the genres of the books in the books List.
+        * */
+
+        /*
+        * Generate a DoubleStream using the of() method consisting of the numbers 0, 2 and 4. Note
+that this stream is a stream of primitives and not a stream of types. Filter in odd numbers only
+and sum the remaining stream. You should get 0. (QID 2.2024)
+b. Using 1.0 and 3.0, generate a stream of Double’s. Map them to primitive double’s. Filter in
+even numbers only and calculate the average. Output the result without running the risk of
+generating an exception.
+        * */
+
+        /*
+        * This question demonstrates lazy evaluation. Declare the following List<Integer> ls =
+Arrays.asList(11, 11, 22, 33, 33, 55, 66);
+a. stream the List (note that this is possible because List is a Collection and Collection defines a
+stream() method); ensure only distinct (unique) numbers are streamed; check if “any match”
+11. You should get true for this.
+b. stream the List again (this is necessary because once a stream is closed by a previous terminal
+operation, you must re-create the stream); check to see if “none match” the expression
+x%11>0. Note that the terminal operation noneMatch(Predicate) needs to return false for
+every element in the stream for noneMatch() to return true. In other words, “none of them
+match this….that’s correct, none of them do; return true”. You should get true here as well.
+        * */
     }
 
     /**
