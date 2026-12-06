@@ -1,5 +1,6 @@
 package com.florebenciafilsaime.labs;
 
+import com.florebenciafilsaime.misc.AnotherBook;
 import com.florebenciafilsaime.misc.Book;
 import com.florebenciafilsaime.misc.Item;
 import com.florebenciafilsaime.misc.Person;
@@ -192,39 +193,65 @@ public class StreamsLab {
 
         /*
         * Declare an Optional, typed for Double, named ‘price’ using the Optional.ofNullable(20.0).
-Output the Optional value for ‘price’ 3 times: using ifPresent(Consumer), orElse(T) and
-orElseGet(Supplier). (QID 2.1849)
-b. declare a new Optional, typed for Double, named ‘price2’ (or comment out (a) and re-use
-‘price’). Use Optional.ofNullable again but this time, pass in null.
-i. Output ‘price2’ in a normal System.out.println().
-ii. check to see if price2 isEmpty() and if so output “empty”.
-iii. do (ii) again except this time use the more functional “ifPresent(Consumer)” method.
-iv. initialise a Double x to the return of “price2.orElse(44.0)”. Output and observe the
-value of x.
-c. declare a new Optional, typed for Double, named ‘price3’ (or comment out (b) and re-use
-‘price’). Use Optional.ofNullable passing in null.
-i. initialise a Double z to the return of “price3.orElseThrow(() -> new
-RuntimeException(“Bad Code”). Output and observe the value of z.
+        * Output the Optional value for ‘price’ 3 times: using ifPresent(Consumer), orElse(T) and
+        * orElseGet(Supplier).
+            b. declare a new Optional, typed for Double, named ‘price2’ (or comment out (a) and re-use
+            ‘price’). Use Optional.ofNullable again but this time, pass in null.
+        i. Output ‘price2’ in a normal System.out.println().
+        ii. check to see if price2 isEmpty() and if so output “empty”.
+        iii. do (ii) again except this time use the more functional “ifPresent(Consumer)” method.
+        iv. initialize a Double x to the return of “price2.orElse(44.0)”. Output and observe the
+            value of x.
+        c. declare a new Optional, typed for Double, named ‘price3’ (or comment out (b) and re-use
+            ‘price’). Use Optional.ofNullable passing in null.
+        i. initialize a Double z to the return of “price3.orElseThrow(() -> new
+            RuntimeException(“Bad Code”). Output and observe the value of z.
         * */
+        Optional<Double> price = Optional.ofNullable(20.0);
+        price.ifPresent(num -> System.out.printf("Displaying %f with ifPresent()\n", num));
+        System.out.printf("Displaying %f with orElse()\n", price.orElse(-37.4));
+        System.out.printf("Displaying %f with orElseGet()\n", price.orElseGet(() -> 65.9));
+        Optional<Double> price2 = Optional.ofNullable(null);
+        //System.out.printf("Displaying price2 as %f\n", price2.get());
+        if (!price2.isPresent()) System.out.println("empty");
+        price2.ifPresent(num -> System.out.printf("Displaying price2 %f with ifPresent()\n", num));
+        System.out.printf("Displaying price2 as %f with orElse()\n", price2.orElse(44.0));
+        Optional<Double> price3 = Optional.ofNullable(null);
+//        Double z = price3.orElseThrow(() -> new RuntimeException("Bad Code"));
+//        System.out.printf("Displaying the value of price3: %f", z);
 
         /*
         * Given the AnotherBook class (in the zip file), declare a List typed for AnotherBook namely ‘books’
-with the following AnotherBook’s:
-a. title=”Gone with the wind”, genre=”Fiction” (QID 2.1858)
-b. title=”Bourne Ultimatum”, genre=”Thriller”
-c. title=”The Client”, genre=”Thriller”
-Declare the following: List<String> genreList = new ArrayList<>();
-Stream books so that genreList refers to a List containing the genres of the books in the books List.
+          with the following AnotherBook’s:
+            a. title=”Gone with the wind”, genre=”Fiction” (QID 2.1858)
+            b. title=”Bourne Ultimatum”, genre=”Thriller”
+            c. title=”The Client”, genre=”Thriller”
+        Declare the following: List<String> genreList = new ArrayList<>();
+        Stream books so that genreList refers to a List containing the genres of the books in the books List.
         * */
+        List<AnotherBook> anotherBooks = List.of(new AnotherBook("Gone with the wind", "Fiction"),
+                new AnotherBook("Bourne Ultimatum", "Thriller"), new AnotherBook("The Client", "Thriller"));
+        List<String> genreList = new ArrayList<>();
+        genreList = anotherBooks.stream().flatMap(anotherBook -> Stream.of(anotherBook.getGenre()))
+                .collect(Collectors.toUnmodifiableList());
 
         /*
         * Generate a DoubleStream using the of() method consisting of the numbers 0, 2 and 4. Note
-that this stream is a stream of primitives and not a stream of types. Filter in odd numbers only
-and sum the remaining stream. You should get 0. (QID 2.2024)
-b. Using 1.0 and 3.0, generate a stream of Double’s. Map them to primitive double’s. Filter in
-even numbers only and calculate the average. Output the result without running the risk of
-generating an exception.
+          that this stream is a stream of primitives and not a stream of types. Filter in odd numbers only
+          and sum the remaining stream. You should get 0.
+          b. Using 1.0 and 3.0, generate a stream of Double’s. Map them to primitive double’s. Filter in
+          even numbers only and calculate the average. Output the result without running the risk of
+          generating an exception.
         * */
+        DoubleStream doubles = DoubleStream.of(0, 2, 4);
+        double sum = doubles.filter(num -> num % 2 == 1).sum();
+        System.out.printf("Filtering out a stream of even numbers with odd and their sum is %f", sum);
+        Stream<Double> doubles2 = Stream.of(1.0, 3.0);
+        OptionalDouble avg = doubles2.flatMapToDouble(DoubleStream::of)
+                .filter(num -> num % 2 == 0)
+                .average();
+        System.out.printf("Filtering out a stream of odd numbers with even, if the average is negative, " +
+                "none of the number made it through the filter: %f", avg.orElse(-1.46));
 
         /*
         * This question demonstrates lazy evaluation. Declare the following List<Integer> ls =
