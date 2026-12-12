@@ -255,16 +255,21 @@ public class StreamsLab {
 
         /*
         * This question demonstrates lazy evaluation. Declare the following List<Integer> ls =
-Arrays.asList(11, 11, 22, 33, 33, 55, 66);
-a. stream the List (note that this is possible because List is a Collection and Collection defines a
-stream() method); ensure only distinct (unique) numbers are streamed; check if “any match”
-11. You should get true for this.
-b. stream the List again (this is necessary because once a stream is closed by a previous terminal
-operation, you must re-create the stream); check to see if “none match” the expression
-x%11>0. Note that the terminal operation noneMatch(Predicate) needs to return false for
-every element in the stream for noneMatch() to return true. In other words, “none of them
-match this….that’s correct, none of them do; return true”. You should get true here as well.
+        Arrays.asList(11, 11, 22, 33, 33, 55, 66);
+            a. stream the List (note that this is possible because List is a Collection and Collection defines a
+               stream() method); ensure only distinct (unique) numbers are streamed; check if “any match”
+            11. You should get true for this.
+            b. stream the List again (this is necessary because once a stream is closed by a previous terminal
+        operation, you must re-create the stream); check to see if “none match” the expression
+        x%11>0. Note that the terminal operation noneMatch(Predicate) needs to return false for
+        every element in the stream for noneMatch() to return true. In other words, “none of them
+        match this….that’s correct, none of them do; return true”. You should get true here as well.
         * */
+        List<Integer> ls = Arrays.asList(11, 11, 22, 33, 33, 55, 66);
+        boolean isThere11 = ls.stream().distinct().anyMatch(num -> num == 11);
+        System.out.printf("Is there 11 in this distinct stream? %b", isThere11);
+        boolean notDivisibleBy11 = ls.stream().noneMatch(num -> num % 11 > 0);
+        System.out.printf("Are all elements not divisible by 11? %b", notDivisibleBy11);
     }
 
     /**
