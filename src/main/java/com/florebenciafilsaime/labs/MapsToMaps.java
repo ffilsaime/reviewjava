@@ -1,6 +1,8 @@
 package com.florebenciafilsaime.labs;
 
+import java.util.Comparator;
 import java.util.Map;
+import java.util.Optional;
 import java.util.TreeMap;
 
 /**This class is for the Collections Lab.
@@ -34,23 +36,27 @@ public class MapsToMaps {
         // V2 -> V1
         //get all of the publisher names first
         channelToPublisher.forEach((key, value) -> {
-            publisherToSubscribers.putIfAbsent(key, 0);
+            publisherToSubscribers.putIfAbsent(value, 0);
         });
         //map the values of subscribers to publishers
         channelToSubscribers.forEach((key, value) -> {
-//            if (publisherToSubscribers.containsKey(key)){
-//                int oldVal = publisherToSubscribers.get(key);
-//                publisherToSubscribers.put(key, oldVal + value);
-//            }
-            publisherToSubscribers.compute(key, (k, v) -> v + value);
+            String newKey = channelToPublisher.get(key);
+            publisherToSubscribers.compute(newKey, (k, v) -> v + value);
         });
 
         // 2. Output "publisherToSubscribers"
         publisherToSubscribers.forEach((key, value) ->
-                System.out.printf("Publisher %s has %d", key, value));
+                System.out.printf("Publisher %s has %d subscribers. \n", key, value));
 
 
         // 3. Who has the most/least subscribers?
-
+        Optional<Map.Entry<String, Integer>> min = publisherToSubscribers.entrySet().stream()
+                .min(Comparator.comparing(Map.Entry::getValue));
+        Optional<Map.Entry<String, Integer>> max = publisherToSubscribers.entrySet().stream()
+                .max(Comparator.comparing(Map.Entry::getValue));
+        min.ifPresent(entry -> System.out.printf("Publisher %s has the least subscribers. ",
+                entry.getKey()));
+        max.ifPresent(entry -> System.out.printf("Publisher %s has the most subscribers.",
+                entry.getKey()));
     }
 }
