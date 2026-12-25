@@ -1,4 +1,4 @@
-package com.florebenciafilsaime.locales;
+package com.florebenciafilsaime.labs;
 
 import java.text.DecimalFormat;
 import java.text.NumberFormat;
