@@ -71,4 +71,10 @@ public class BankAccount {
             return new BankAccount(this);
         }
     }
+
+    @Override
+    public String toString() {
+        return "BankAccount{ branchCode=" + this.branchCd + ", accountNo=" + this.accountNo + ", custName=" +
+                this.customerNm + ", custAddress=" + this.customerAddress + ", balance=" + this.balance + '}';
+    }
 }
